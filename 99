@@ -1,0 +1,51 @@
+﻿using System;
+using System.Runtime.InteropServices;
+
+class MessageBoxExample
+{
+    
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern int MessageBox(
+        IntPtr hWnd,           
+        string text,           
+        string caption,       
+        uint type            
+    );
+
+    private const uint MB_OK = 0x00000000;
+    private const uint MB_OKCANCEL = 0x00000001;
+    private const uint MB_YESNO = 0x00000004;
+    private const uint MB_ICONINFORMATION = 0x00000040;
+    private const uint MB_ICONWARNING = 0x00000030;
+
+    private const int IDOK = 1;
+    private const int IDCANCEL = 2;
+    private const int IDYES = 6;
+    private const int IDNO = 7;
+
+    static void Main()
+    {
+        int result1 = MessageBox(
+            IntPtr.Zero,
+            "Windows - работает нормально",
+            "Информация",
+            MB_OK | MB_ICONINFORMATION
+        );
+
+        int result2 = MessageBox(
+            IntPtr.Zero,
+            "Продолжить?",
+            "Подтверждение",
+            MB_YESNO | MB_ICONWARNING
+        );
+
+        if (result2 == IDYES)
+        {
+            Console.WriteLine("Пользователь выбрал 'Да'");
+        }
+        else if (result2 == IDNO)
+        {
+            Console.WriteLine("Пользователь выбрал 'Нет'");
+        }
+    }
+}
